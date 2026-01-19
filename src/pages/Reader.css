@@ -1,0 +1,175 @@
+.reader-page {
+    min-height: 100vh;
+    padding: var(--spacing-xl) 0;
+}
+
+.reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.reader-title h1 {
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.reader-title p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+}
+
+/* Controls */
+.reader-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+}
+
+.zoom-controls,
+.page-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.zoom-level,
+.page-info {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 60px;
+    text-align: center;
+}
+
+.reader-controls .btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.reader-controls .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Viewer */
+.reader-viewer {
+    padding: var(--spacing-xl);
+    background: var(--bg-secondary);
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+.newspaper-content {
+    transition: transform var(--transition-base);
+    transform-origin: center top;
+    width: 100%;
+    max-width: 900px;
+}
+
+.pdf-viewer {
+    width: 100%;
+    height: 800px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: white;
+}
+
+.placeholder-viewer {
+    text-align: center;
+    padding: var(--spacing-2xl);
+}
+
+.placeholder-text {
+    margin-top: var(--spacing-lg);
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+}
+
+/* Loading & Error States */
+.loading-state,
+.error-state {
+    text-align: center;
+    padding: var(--spacing-3xl);
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.error-state {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.error-state h2 {
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.error-state p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .reader-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .reader-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .zoom-controls,
+    .page-controls {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .pdf-viewer {
+        height: 600px;
+    }
+
+    .reader-title h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .reader-page {
+        padding: var(--spacing-md) 0;
+    }
+
+    .reader-viewer {
+        padding: var(--spacing-md);
+    }
+
+    .pdf-viewer {
+        height: 500px;
+    }
+
+    .zoom-controls .btn,
+    .page-controls .btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.875rem;
+    }
+}
